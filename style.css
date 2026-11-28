@@ -1,11 +1,11 @@
 :root {
   color-scheme: light dark;
-  --bg: #fbf8f5; --fg: #2a1d15; --muted: #6f5d50; --accent: #8a5a36;
-  --card: #ffffff; --rule: #e8ded6;
+  --bg: #faf7f0; --fg: #1a2924; --muted: #5c6b63; --accent: #216b52;
+  --card: #ffffff; --rule: #e0e6de;
 }
 @media (prefers-color-scheme: dark) {
-  :root { --bg: #17110d; --fg: #f3ebe4; --muted: #b9a797; --accent: #e0aa6f;
-          --card: #211913; --rule: #3a2c22; }
+  :root { --bg: #0d1a14; --fg: #faf2e3; --muted: #a8b8b0; --accent: #f7ab42;
+          --card: #14261f; --rule: #294036; }
 }
 * { box-sizing: border-box; }
 body {
@@ -22,5 +22,7 @@ ul { padding-left: 1.2em; }
 li { margin: 0.3em 0; }
 .card { background: var(--card); border: 1px solid var(--rule);
         border-radius: 14px; padding: 18px 20px; margin: 20px 0; }
+.app-icon { width: 88px; height: 88px; border-radius: 22.37%;
+            margin-bottom: 12px; }
 footer { margin-top: 48px; padding-top: 16px; border-top: 1px solid var(--rule);
          font-size: 0.9rem; color: var(--muted); }
