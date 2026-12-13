@@ -26,3 +26,47 @@ li { margin: 0.3em 0; }
             margin-bottom: 12px; }
 footer { margin-top: 48px; padding-top: 16px; border-top: 1px solid var(--rule);
          font-size: 0.9rem; color: var(--muted); }
+
+/* Brew Kit viewer (k.html + kit.js) */
+.button {
+  display: inline-block; padding: 10px 18px; border-radius: 999px;
+  background: var(--accent); color: #fff; text-decoration: none;
+  font-weight: 600;
+}
+.button.secondary {
+  background: transparent; color: var(--accent);
+  border: 1px solid var(--accent);
+}
+@media (prefers-color-scheme: dark) {
+  .button { color: #1a2924; }
+}
+.kv { display: flex; justify-content: space-between; gap: 16px;
+      margin: 0.35em 0; }
+.kv .k { color: var(--muted); }
+.kv .v { text-align: right; }
+.stars { margin: 0.2em 0; font-size: 1.2rem; letter-spacing: 2px; }
+.stars .on { color: #f7ab42; }
+.stars .off { color: var(--rule); }
+ol.steps { padding-left: 0; list-style: none; }
+ol.steps li {
+  display: flex; gap: 12px; padding: 6px 0;
+  border-top: 1px solid var(--rule);
+}
+ol.steps .when { min-width: 3.2em; color: var(--muted); }
+.linklike {
+  background: none; border: none; padding: 0; cursor: pointer;
+  color: var(--accent); font: inherit; text-decoration: underline;
+}
+.radar { width: 100%; max-width: 320px; display: block;
+         margin: 4px auto; }
+.radar .axis { font-size: 11px; fill: var(--muted); }
+.curve { width: 100%; display: block; }
+.chip {
+  display: inline-block; padding: 3px 10px; margin: 0 6px 6px 0;
+  border-radius: 999px; background: var(--rule); font-size: 0.85rem;
+}
+.drying {
+  display: inline-block; padding: 3px 12px; border-radius: 999px;
+  background: #d97f2e; color: #fff; font-size: 0.85rem;
+  font-weight: 600;
+}

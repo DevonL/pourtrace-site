@@ -11,7 +11,7 @@
 <body>
 <main>
   <h1>Privacy Policy</h1>
-  <p class="muted">PourTrace · Effective December 14, 2026</p>
+  <p class="muted">PourTrace · Effective December 12, 2026</p>
 
   <div class="card">
     <strong>The short version:</strong> PourTrace doesn't collect any of your data.
@@ -23,14 +23,17 @@
   <h2>What PourTrace stores</h2>
   <ul>
     <li><strong>Brews from your scale:</strong> the times, weights, brew durations
-        and pour-curve points recorded by your MAVO Lumicurve, plus the raw log text
-        the scale sends.</li>
+        and pour-curve points recorded by your MAVO Lumicurve (plus the raw log text
+        it sends) or, if you connect one, by your BOOKOO Themis Ultra.</li>
+    <li><strong>Brews you add yourself:</strong> the date, amounts, brew time and
+        recipe of brews you enter by hand or that a guided brew saves.</li>
     <li><strong>What you add:</strong> brew method, coffee (including blends of two
         coffees), star ratings, clarity and flavor-separation scores, cup-profile
         ratings, flavors tasted, swirls, stirs and pour patterns you mark, the recipe and
         setup you used, and notes.</li>
     <li><strong>Your coffee library:</strong> details you enter about each bag, including its
-        size, roast level and the dates it spent in the freezer, and a photo of the
+        size, roast level, how many days it should rest and the dates it spent in
+        the freezer, and a photo of the
         bag if you choose to add one.</li>
     <li><strong>Your recipes and gear:</strong> brew recipes you save or write, and
         the grinders (including their model, which way their settings run and any
@@ -55,22 +58,42 @@
      brews are waiting to be rated, your latest brew, and the grams left in your
      bags) in storage shared only with its own widgets. A guided brew remembers its
      recipe and start time on your device so the next scale sync can link the brew to
-     that recipe.</p>
+     that recipe. Your Year in Review, rest-alert times and caffeine estimates are
+     worked out on your device from the data above. The settings for alerts and
+     Apple Health stay on the device you set them on.</p>
 
   <h2>Permissions</h2>
   <ul>
-    <li><strong>Bluetooth:</strong> used only to connect to your MAVO Lumicurve scale,
-        download its brew log and set the scale's clock.</li>
+    <li><strong>Bluetooth:</strong> used only to connect to your coffee scale: to
+        download a MAVO Lumicurve's brew log and set its clock, or to read a BOOKOO
+        Themis Ultra's live weight, timer, flow rate and battery level and send it
+        commands such as tare and start timer.</li>
     <li><strong>Camera and photos:</strong> used only when you add a photo of a coffee
         bag. When you choose from your library, PourTrace receives only the photo you
         pick.</li>
     <li><strong>Files:</strong> PourTrace reads a log or recipe file only when you
         choose to import or open one, and exports your logs, brews, coffees or recipes
         only when you choose to share them.</li>
-    <li><strong>Notifications:</strong> used only during a guided brew, to alert you to
-        the next step if you leave the app. They're scheduled on your device; PourTrace
-        sends no push notifications.</li>
+    <li><strong>Notifications:</strong> used to alert you to the next step of a guided
+        brew if you leave the app, and to tell you when a resting bag is ready to brew
+        (you can turn these off in Settings). They're scheduled on your device;
+        PourTrace sends no push notifications.</li>
+    <li><strong>Apple Health:</strong> only if you turn on Add Caffeine to Health,
+        PourTrace writes an estimate of each brew's caffeine to Apple Health. It never
+        reads anything from Health. Turning the setting off stops new entries; you can
+        delete existing ones in the Health app.</li>
   </ul>
+
+  <h2>Sharing</h2>
+  <p>Nothing leaves your device unless you share it. When you share a brew, recipe,
+     water recipe or Year in Review card as an image or file, it goes only where you
+     send it. When you share a <strong>Brew Kit</strong> link, the details you chose to
+     include (for example the recipe, grind, water recipe, coffee, your ratings and the
+     pour curve; tasting notes only if you turn them on) are written into the link
+     itself, after the “#”. Anyone you give the link to can see them. Browsers don't
+     send that part of a link to the server, so pourtrace.app never receives your
+     kit's contents. Opening a Brew Kit saves nothing in PourTrace unless you choose
+     to save it.</p>
 
   <h2>What PourTrace doesn't do</h2>
   <ul>
@@ -92,9 +115,12 @@
      anyone.</p>
 
   <h2>This website</h2>
-  <p>This page is hosted on GitHub Pages. GitHub may log basic technical information,
-     such as IP addresses, when you visit; see
-     <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">GitHub's Privacy Statement</a>.</p>
+  <p>This website is served from pourtrace.app by Cloudflare Pages and from
+     devonl.github.io by GitHub Pages. Cloudflare and GitHub may log basic technical
+     information, such as IP addresses, when you visit; see
+     <a href="https://www.cloudflare.com/privacypolicy/">Cloudflare's Privacy Policy</a> and
+     <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">GitHub's Privacy Statement</a>.
+     The site uses no cookies, analytics or third-party scripts.</p>
 
   <h2>Changes</h2>
   <p>If this policy changes, the updated version will be posted here with a new
