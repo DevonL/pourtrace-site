@@ -11,7 +11,7 @@
 <body>
 <main>
   <h1>Privacy Policy</h1>
-  <p class="muted">PourTrace · Effective December 12, 2026</p>
+  <p class="muted">PourTrace · Effective December 16, 2026</p>
 
   <div class="card">
     <strong>The short version:</strong> PourTrace doesn't collect any of your data.
@@ -26,11 +26,11 @@
         and pour-curve points recorded by your MAVO Lumicurve (plus the raw log text
         it sends) or, if you connect one, by your BOOKOO Themis Ultra.</li>
     <li><strong>Brews you add yourself:</strong> the date, amounts, brew time and
-        recipe of brews you enter by hand or that a guided brew saves.</li>
+        recipe of brews you enter by hand or that a guided or timer brew saves.</li>
     <li><strong>What you add:</strong> brew method, coffee (including blends of two
         coffees), star ratings, clarity and flavor-separation scores, cup-profile
-        ratings, flavors tasted, swirls, stirs and pour patterns you mark, the recipe and
-        setup you used, and notes.</li>
+        ratings, cup TDS readings, tasting goals, flavors tasted, swirls, stirs and
+        pour patterns you mark, the recipe and setup you used, and notes.</li>
     <li><strong>Your coffee library:</strong> details you enter about each bag, including its
         size, roast level, how many days it should rest and the dates it spent in
         the freezer, and a photo of the
@@ -39,9 +39,10 @@
         the grinders (including their model, which way their settings run and any
         grind sizes you measure),
         filters and water recipes you add.</li>
-    <li><strong>Your display settings:</strong> your temperature unit, how your lists
-        are sorted, which brews a pour chart compares against, the Insights views
-        you last chose, and whether new brews are filled in from your last one.</li>
+    <li><strong>Your display settings and pinned experiments:</strong> your
+        temperature unit, how your lists are sorted, which brews a pour chart compares
+        against, the Insights views you last chose, whether new brews are filled in
+        from your last one, and any next-brew experiments you pin.</li>
   </ul>
 
   <h2>Where it's stored</h2>
@@ -50,17 +51,20 @@
      available on your other devices. That database belongs to your iCloud account:
      the developer has no access to it, and Apple handles it under
      <a href="https://www.apple.com/legal/privacy/">Apple's Privacy Policy</a>.
-     Your display settings sync the same way, through iCloud key-value storage. To
-     show whether syncing is working, PourTrace checks whether you're signed in to
-     iCloud; it doesn't learn who you are. PourTrace has no servers of its own and
-     doesn't send your data anywhere else.</p>
+     Your display settings and pinned experiments sync the same way, through iCloud
+     key-value storage. To show whether syncing is working, PourTrace checks whether
+     you're signed in to iCloud; it doesn't learn who you are. PourTrace has no
+     servers of its own and doesn't send your data anywhere else.</p>
   <p>To show your widgets, PourTrace keeps a short summary on your device (how many
-     brews are waiting to be rated, your latest brew, and the grams left in your
-     bags) in storage shared only with its own widgets. A guided brew remembers its
-     recipe and start time on your device so the next scale sync can link the brew to
-     that recipe. Your Year in Review, rest-alert times and caffeine estimates are
-     worked out on your device from the data above. The settings for alerts and
-     Apple Health stay on the device you set them on.</p>
+     brews are waiting to be rated, your latest brew, your current dial-in setup, and
+     the grams left in your bags) in storage shared only with its own widgets. If you
+     use the PourTrace Apple Watch app, your active dial-in summary and running brew
+     timer state are sent directly between your iPhone and paired Apple Watch over
+     Apple's local WatchConnectivity session. A guided brew remembers its recipe and
+     start time on your device so the next scale sync can link the brew to that
+     recipe. Your Year in Review, rest-alert times and caffeine estimates are worked
+     out on your device from the data above. The settings for alerts and Apple Health
+     stay on the device you set them on.</p>
 
   <h2>Permissions</h2>
   <ul>
@@ -70,10 +74,12 @@
         commands such as tare and start timer.</li>
     <li><strong>Camera and photos:</strong> used only when you add a photo of a coffee
         bag. When you choose from your library, PourTrace receives only the photo you
-        pick.</li>
-    <li><strong>Files:</strong> PourTrace reads a log or recipe file only when you
-        choose to import or open one, and exports your logs, brews, coffees or recipes
-        only when you choose to share them.</li>
+        pick. If you scan a bag label, text recognition runs entirely on your device
+        using Apple's Vision framework — the photo and recognized text never leave
+        your device.</li>
+    <li><strong>Files:</strong> PourTrace reads a log, backup, CSV or recipe file only
+        when you choose to import or open one, and exports your logs, brews, coffees
+        or recipes only when you choose to share them.</li>
     <li><strong>Notifications:</strong> used to alert you to the next step of a guided
         brew if you leave the app, and to tell you when a resting bag is ready to brew
         (you can turn these off in Settings). They're scheduled on your device;
