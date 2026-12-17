@@ -27,30 +27,56 @@
      <strong>Guided Brew</strong> (including landscape and iPad Countertop Stand
      mode).</p>
 
+  <h2>Connecting Acaia scales (live streaming)</h2>
+  <ul>
+    <li><strong>Supported models:</strong> Pearl, Pearl S, Pearl 2021, Lunar,
+        Lunar 2021, Onyx, Pyxis, Cinco, Cosmo, and Umbra.</li>
+    <li><strong>Pairing &amp; multiple scales:</strong> power on your scale and pair
+        it in the Setup Assistant or under Settings → Scales → Add Acaia Scale. You
+        can save multiple Acaia scales (for example, a Pearl for pour-over and a
+        Lunar for espresso) and switch your active scale in one tap.</li>
+    <li><strong>If your scale doesn't appear:</strong> close other scale apps
+        (such as Acaia Brewmaster or Beanconqueror), since Bluetooth scales only
+        connect to one app at a time, and confirm Bluetooth access is enabled in
+        iPhone Settings → PourTrace.</li>
+    <li><strong>Live Brew &amp; editing dose:</strong> launch <strong>Live
+        Brew</strong> from the connected scale strip, your Morning Dial-In card, or
+        the <strong>Start Live Brew</strong> Shortcut. PourTrace automatically
+        protects your saved yield if you lift the carafe or espresso cup before
+        tapping Finish &amp; Save, and you can edit the coffee dose afterward in
+        Brew Detail.</li>
+  </ul>
+
   <h2>Syncing a MAVO Lumicurve scale</h2>
   <ul>
     <li>Wake the scale first. It needs to be running on battery, not charging.</li>
     <li>Close the MAVO app, or make sure it isn't connected to the scale, since only
         one app can connect at a time.</li>
-    <li>PourTrace syncs automatically when you open it. To sync manually, pull down
-        on the Brews list, or tap Settings → Scale → Sync Now.</li>
+    <li>Select MAVO Lumicurve in the Setup Assistant or turn on <strong>Sync when
+        PourTrace opens</strong> under Settings → Scales → MAVO Lumicurve. To sync
+        manually, pull down on the Brews list or tap Settings → Scales → MAVO
+        Lumicurve → Sync Now.</li>
     <li>Allow Bluetooth access for PourTrace when asked. If you declined, turn it on
         in the iPhone Settings app → PourTrace.</li>
   </ul>
 
-  <h2>Your scale's log</h2>
-  <p>The scale erases its brew log once it has been sent, so PourTrace keeps the
-     only copy. To back it up, use Settings → Logs → Export Raw Logs. You can bring
-     a saved log back in with Settings → Logs → Import Log File; importing the same
-     log twice is ignored.</p>
+  <h2>Your MAVO scale's log</h2>
+  <p>The MAVO scale erases its brew log once it has been sent, so PourTrace keeps
+     the only copy. To back it up, use Settings → MAVO Logs → Export Raw MAVO Logs.
+     You can bring a saved log back in with Settings → MAVO Logs → Import MAVO Log
+     File; importing the same log twice is ignored.</p>
 
   <h2>Common questions</h2>
   <ul>
+    <li><strong>Re-running the Setup Assistant.</strong> You can revisit the 6-step
+        onboarding flow anytime from Settings → About → Setup Assistant to pair
+        additional scales, add calibrated grinders, or import backups without losing
+        existing data.</li>
     <li><strong>Apple Watch companion.</strong> Install PourTrace on your paired
-        Apple Watch from the Watch app on iPhone. Active Guided and Freehand timers
-        sync automatically over WatchConnectivity with 5-second wrist countdown
-        haptics; you can also view your current Dial-In or run a standalone wrist
-        timer.</li>
+        Apple Watch from the Watch app on iPhone. Active Live Brew, Guided Brew, and
+        Freehand sessions sync automatically over WatchConnectivity — with 5-second
+        wrist countdown haptics, wrist Finish &amp; Save during Live Brew, your
+        current Dial-In card, and a standalone wrist timer.</li>
     <li><strong>Scanning coffee bag labels.</strong> When adding or editing a coffee,
         tap <strong>Scan Label</strong> to fill fields from a bag photo. Text
         recognition runs entirely on your device and never overwrites fields you
@@ -58,14 +84,15 @@
     <li><strong>Backups &amp; importing brews.</strong> Export a full JSON backup or
         RFC 4180 CSV from Settings, or import a PourTrace backup or Beanconqueror /
         generic CSV file — imports merge safely without deleting existing data.</li>
-    <li><strong>A brew didn't appear after scale sync.</strong> Entries under 5 g,
-        such as a tare or a quick tap on the scale, aren't treated as brews.</li>
-    <li><strong>The pour curve looks coarse.</strong> The MAVO scale records a
-        weight reading when the weight settles or passes a step, not continuously,
-        so curves show the shape of each pour rather than a live trace.</li>
-    <li><strong>A time shows "~".</strong> That brew was recorded before the scale's
-        clock was set, so its time is estimated. PourTrace sets the clock on each
-        sync, so later brews have exact times.</li>
+    <li><strong>A brew didn't appear after MAVO scale sync.</strong> Entries under
+        5 g, such as a tare or a quick tap on the scale, aren't treated as brews.</li>
+    <li><strong>The MAVO pour curve looks coarse.</strong> Unlike Acaia's live
+        stream, the MAVO scale records a weight reading when weight settles or
+        passes a step, not continuously, so MAVO curves show the shape of each pour
+        rather than a live trace.</li>
+    <li><strong>A time shows "~".</strong> That brew was recorded before the MAVO
+        scale's clock was set, so its time is estimated. PourTrace sets the clock on
+        each sync, so later brews have exact times.</li>
     <li><strong>Double bloom?</strong> In a brew's pour profile, tap a pour's name
         to mark it as a bloom.</li>
     <li><strong>Grinders, filters, water and units.</strong> Add grinders and

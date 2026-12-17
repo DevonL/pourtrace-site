@@ -23,8 +23,10 @@
   <h2>What PourTrace stores</h2>
   <ul>
     <li><strong>Brews from your scale:</strong> the times, weights, brew durations
-        and pour-curve points recorded by your MAVO Lumicurve (plus the raw log text
-        it sends) or, if you connect one, by your BOOKOO Themis Ultra.</li>
+        and pour-curve points streamed live from a connected Acaia scale (such as
+        Pearl, Pearl S, Pearl 2021, Lunar, Lunar 2021, Onyx, Pyxis, Cinco, Cosmo, or
+        Umbra), recorded by your MAVO Lumicurve (plus the raw log text it sends),
+        or—in prerelease builds—by a BOOKOO Themis Ultra.</li>
     <li><strong>Brews you add yourself:</strong> the date, amounts, brew time and
         recipe of brews you enter by hand or that a guided or timer brew saves.</li>
     <li><strong>What you add:</strong> brew method, coffee (including blends of two
@@ -35,9 +37,9 @@
         size, roast level, how many days it should rest and the dates it spent in
         the freezer, and a photo of the
         bag if you choose to add one.</li>
-    <li><strong>Your recipes and gear:</strong> brew recipes you save or write, and
-        the grinders (including their model, which way their settings run and any
-        grind sizes you measure),
+    <li><strong>Your recipes and gear:</strong> brew recipes you save or write,
+        saved Bluetooth scale identifiers and nicknames, and the grinders (including
+        their model, which way their settings run and any grind sizes you measure),
         filters and water recipes you add.</li>
     <li><strong>Your display settings and pinned experiments:</strong> your
         temperature unit, how your lists are sorted, which brews a pour chart compares
@@ -59,19 +61,22 @@
      brews are waiting to be rated, your latest brew, your current dial-in setup, and
      the grams left in your bags) in storage shared only with its own widgets. If you
      use the PourTrace Apple Watch app, your active dial-in summary and running brew
-     timer state are sent directly between your iPhone and paired Apple Watch over
-     Apple's local WatchConnectivity session. A guided brew remembers its recipe and
-     start time on your device so the next scale sync can link the brew to that
-     recipe. Your Year in Review, rest-alert times and caffeine estimates are worked
-     out on your device from the data above. The settings for alerts and Apple Health
-     stay on the device you set them on.</p>
+     or live-scale session state are sent directly between your iPhone and paired
+     Apple Watch over Apple's local WatchConnectivity session. A guided brew
+     remembers its recipe and start time on your device so the next scale sync can
+     link the brew to that recipe. Your Year in Review, rest-alert times and caffeine
+     estimates are worked out on your device from the data above. Device-specific
+     settings—including your saved Bluetooth scales, MAVO auto-sync preference, rest
+     alerts, and Apple Health toggle—stay on the device you set them on.</p>
 
   <h2>Permissions</h2>
   <ul>
-    <li><strong>Bluetooth:</strong> used only to connect to your coffee scale: to
-        download a MAVO Lumicurve's brew log and set its clock, or to read a BOOKOO
-        Themis Ultra's live weight, timer, flow rate and battery level and send it
-        commands such as tare and start timer.</li>
+    <li><strong>Bluetooth:</strong> used only to connect directly to your coffee
+        scales: to stream live weight, timer, flow rate and battery level from Acaia
+        scales (and send commands such as tare and start/stop timer), to download a
+        MAVO Lumicurve's brew log and set its clock, or—in prerelease builds—to
+        connect to a BOOKOO Themis Ultra. Bluetooth is only accessed when you choose
+        to scan, connect, or sync a scale.</li>
     <li><strong>Camera and photos:</strong> used only when you add a photo of a coffee
         bag. When you choose from your library, PourTrace receives only the photo you
         pick. If you scan a bag label, text recognition runs entirely on your device
@@ -105,7 +110,9 @@
   <ul>
     <li>No sign-up or account.</li>
     <li>No analytics, crash-reporting, advertising or tracking.</li>
-    <li>No third-party SDKs, and no selling or sharing of data with anyone.</li>
+    <li>No third-party analytics, advertising or tracking SDKs (the bundled Acaia SDK
+        is used solely for local Bluetooth communication with Acaia scales), and no
+        selling or sharing of data with anyone.</li>
   </ul>
 
   <h2>Keeping and deleting your data</h2>
