@@ -11,7 +11,7 @@
 <body>
 <main>
   <h1>Privacy Policy</h1>
-  <p class="muted">PourTrace · Effective December 18, 2026</p>
+  <p class="muted">PourTrace · Effective December 21, 2026</p>
 
   <div class="card">
     <strong>The short version:</strong> PourTrace doesn't collect any of your data.
@@ -54,9 +54,11 @@
      available on your other devices. That database belongs to your iCloud account:
      the developer has no access to it, and Apple handles it under
      <a href="https://www.apple.com/legal/privacy/">Apple's Privacy Policy</a>.
-     Your display settings and pinned experiments sync the same way, through iCloud
-     key-value storage. To show whether syncing is working, PourTrace checks whether
-     you're signed in to iCloud; it doesn't learn who you are. PourTrace has no
+     Display settings and pinned experiments use iCloud key-value storage.
+     If iCloud reports an account change, PourTrace can pause syncing existing
+     pins and keep them on this device. Settings shows when pins are on hold.
+     PourTrace checks whether you're signed in to iCloud to show sync status.
+     It doesn't learn who you are. PourTrace has no
      servers of its own and doesn't send your data anywhere else.</p>
   <p>To show your widgets, PourTrace keeps a short summary on your device (how many
      brews are waiting to be rated, your latest brew, your current dial-in setup, and
@@ -88,8 +90,8 @@
         or recipes only when you choose to share them.</li>
     <li><strong>Notifications:</strong> used to alert you to the next step of a guided
         brew if you leave the app, and to tell you when a resting bag is ready to brew
-        (you can turn these off in Settings). They're scheduled on your device;
-        PourTrace sends no push notifications.</li>
+        or a cupping timer is due. Guided step alerts are a per-device choice.
+        PourTrace schedules alerts locally and sends no push notifications.</li>
     <li><strong>Apple Health:</strong> only if you turn on Add Caffeine to Health,
         PourTrace writes an estimate of each brew's caffeine to Apple Health. It never
         reads anything from Health. Turning the setting off stops new entries; you can
@@ -97,15 +99,18 @@
   </ul>
 
   <h2>Sharing</h2>
-  <p>Nothing leaves your device unless you share it. When you share a brew, recipe,
-     water recipe or Year in Review card as an image or file, it goes only where you
-     send it. When you share a <strong>Brew Kit</strong> link, the details you chose to
-     include (for example the recipe, grind, water recipe, coffee, your ratings and the
-     pour curve; tasting notes only if you turn them on) are written into the link
-     itself, after the “#”. Anyone you give the link to can see them. Browsers don't
-     send that part of a link to the server, so pourtrace.app never receives your
-     kit's contents. Opening a Brew Kit saves nothing in PourTrace unless you choose
-     to save it.</p>
+  <p>When you share a brew, recipe, water recipe or Year in Review card as an
+     image or file, it goes to the destination you choose.</p>
+  <p>A <strong>Brew Kit</strong> link contains the shared details after the “#”.
+     Anyone with the link can read them. Browsers omit this part when requesting
+     the page, so pourtrace.app doesn't receive the contents. Review your recipe
+     name, author and instructions before sharing. In the recipe-only sharing
+     flow, you can choose to add coffee details, grinder and water, tasting notes,
+     or results such as the date, rating and pour curve. Photos, prices and bag
+     weights stay out of the link.</p>
+  <p>Opening a link previews it without adding it to your journal. You can save
+     a shared recipe separately. If you brew from the preview and save the brew,
+     the journal keeps the plan you used with that brew.</p>
 
   <h2>What PourTrace doesn't do</h2>
   <ul>
