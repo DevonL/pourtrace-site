@@ -54,12 +54,19 @@
      available on your other devices. That database belongs to your iCloud account:
      the developer has no access to it, and Apple handles it under
      <a href="https://www.apple.com/legal/privacy/">Apple's Privacy Policy</a>.
-     Display settings and pinned experiments use iCloud key-value storage.
-     If iCloud reports an account change, PourTrace can pause syncing existing
-     pins and keep them on this device. Settings shows when pins are on hold.
-     PourTrace checks whether you're signed in to iCloud to show sync status.
-     It doesn't learn who you are. PourTrace has no
-     servers of its own and doesn't send your data anywhere else.</p>
+     PourTrace has no servers of its own.</p>
+  <p>Display settings and pinned experiments use iCloud key-value storage.
+     To keep different accounts’ pins separate, PourTrace uses a code derived
+     from the app-specific record identifier that Apple provides for your
+     private iCloud account. The code forms part of the storage key on your
+     device and in iCloud. It contains no name or email address. PourTrace
+     pauses access to pins while it cannot confirm which collection to use.
+     Pins created while signed out stay in a separate collection on the device.</p>
+  <p>Pins from an older version may have no verified account. PourTrace keeps
+     those local pins separate from suggestions, sync and regular backups.
+     In Settings, you can choose to restore pins that match a brew in the
+     current journal. PourTrace leaves unmatched and conflicting pins separate.
+     This change does not delete previous copies stored in iCloud.</p>
   <p>To show your widgets, PourTrace keeps a short summary on your device (how many
      brews are waiting to be rated, your latest brew, your current dial-in setup, and
      the grams left in your bags) in storage shared only with its own widgets. If you
