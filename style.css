@@ -47,6 +47,13 @@ footer { margin-top: 48px; padding-top: 16px; border-top: 1px solid var(--rule);
 .stars { margin: 0.2em 0; font-size: 1.2rem; letter-spacing: 2px; }
 .stars .on { color: #f7ab42; }
 .stars .off { color: var(--rule); }
+.stars .half {
+  /* 1px less: the letter spacing sits after the star. */
+  background: linear-gradient(to right,
+    #f7ab42 calc(50% - 1px), var(--rule) calc(50% - 1px));
+  -webkit-background-clip: text; background-clip: text;
+  color: transparent;
+}
 ol.steps { padding-left: 0; list-style: none; }
 ol.steps li {
   display: flex; gap: 12px; padding: 6px 0;

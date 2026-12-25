@@ -184,12 +184,23 @@ function curveSVG(curve) {
 
 /* ---- Sections ---- */
 
+/* `rating` is whole stars. `ratingHalves` counts half stars (3.5 is
+   7) and only counts when it agrees with the whole rating. */
+function starValue(result) {
+  const whole = result.rating;
+  if (!Number.isInteger(whole) || whole < 1 || whole > 5) return 0;
+  const halves = result.ratingHalves;
+  return Number.isInteger(halves) && halves <= 10
+    && Math.floor(halves / 2) === whole ? halves / 2 : whole;
+}
+
 function stars(rating) {
   const row = el("p", "stars");
+  row.setAttribute("role", "img");
+  row.setAttribute("aria-label", rating + " of 5 stars");
   for (let i = 1; i <= 5; i++) {
-    const s = el("span", i <= rating ? "on" : "off",
-                 i <= rating ? "★" : "☆");
-    row.appendChild(s);
+    const cls = i <= rating ? "on" : i - 0.5 === rating ? "half" : "off";
+    row.appendChild(el("span", cls, cls === "off" ? "☆" : "★"));
   }
   return row;
 }
@@ -387,8 +398,8 @@ async function main() {
   }
   document.title = (k.title || "Brew Kit") + " · PourTrace";
   const head = section(k.title || "Brew Kit");
-  if (k.result && k.result.rating) {
-    head.appendChild(stars(k.result.rating));
+  if (k.result && starValue(k.result)) {
+    head.appendChild(stars(starValue(k.result)));
   }
   if (k.result && k.result.date) {
     head.appendChild(el("p", "muted", k.result.date));
