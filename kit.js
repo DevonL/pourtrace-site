@@ -235,6 +235,7 @@ function renderRecipe(k) {
     row(card, r.method === "Espresso" ? "Shot" : "Brew",
         parts.join(" · "));
   }
+  row(card, "Ice in server", r.iceG > 0 ? fmtG(r.iceG) : null);
   row(card, "Temp", fmtTemp(r.tempC));
   row(card, "Grind", r.grind);
   row(card, "Time", timeTarget(r.time));
