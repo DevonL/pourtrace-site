@@ -287,13 +287,16 @@ function renderRecipe(k) {
   row(card, "Name", r.name);
   if (r.method !== r.name) row(card, "Method", r.method);
   row(card, "Author", r.author);
-  if (r.doseG || r.yieldG) {
-    const parts = [fmtG(r.doseG) + " → " + fmtG(r.yieldG)];
-    if (r.doseG > 0 && r.yieldG > 0) {
-      parts.push("1:" + (r.yieldG / r.doseG).toFixed(1));
-    }
-    row(card, r.method === "Espresso" ? "Shot" : "Brew",
-        parts.join(" · "));
+  const espresso = r.method === "Espresso";
+  if (r.doseG > 0 && r.yieldG > 0) {
+    row(card, espresso ? "Shot" : "Brew",
+        fmtG(r.doseG) + " → " + fmtG(r.yieldG)
+          + " · 1:" + (r.yieldG / r.doseG).toFixed(1));
+  } else {
+    // A link can leave either one out.
+    row(card, "Coffee", r.doseG > 0 ? fmtG(r.doseG) : null);
+    row(card, espresso ? "Yield" : "Water",
+        r.yieldG > 0 ? fmtG(r.yieldG) : null);
   }
   row(card, "Ice in server", r.iceG > 0 ? fmtG(r.iceG) : null);
   row(card, "Temp", fmtTemp(r.tempC));
@@ -306,12 +309,14 @@ function renderRecipe(k) {
       const li = el("li");
       li.appendChild(el("span", "when", fmtClock(s.at) || "–"));
       const title = stepTitle(s, r);
-      li.appendChild(el("span", null, title));
+      // One run of text, so a note never squeezes the step's name.
+      const what = li.appendChild(el("span"));
+      what.appendChild(el("span", null, title));
       const shown = s.kind === "pour" && s.tempC &&
         s.tempC !== r.tempC ? fmtTemp(s.tempC) : null;
-      if (shown) li.appendChild(el("span", "muted", " " + shown));
+      if (shown) what.appendChild(el("span", "muted", " " + shown));
       const note = stepNote(s, title);
-      if (note) li.appendChild(el("span", "muted", " — " + note));
+      if (note) what.appendChild(el("span", "muted", " — " + note));
       ol.appendChild(li);
     });
     card.appendChild(ol);
