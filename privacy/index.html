@@ -50,8 +50,8 @@
         temperature unit, how your lists are sorted, which brews a pour chart compares
         against, the Insights views you last chose, whether new brews are filled in
         from your last one, your guided pour pace and adjustment, your
-        tasting goals, how much guidance you want, the tab the app opens on, and any
-        next-brew experiments you pin.</li>
+        tasting goals, how much guidance you want, what you said you can't change in a
+        suggestion, the tab the app opens on, and any next-brew experiments you pin.</li>
   </ul>
 
   <h2>Where it's stored</h2>
@@ -125,6 +125,13 @@
         delete existing ones in the Health app.</li>
   </ul>
 
+  <h2>NFC tags</h2>
+  <p>If you link an NFC tag to a coffee, PourTrace writes a pourtrace.app address with
+     an ID for that bag on the tag. It writes no name, notes or other details. Anyone
+     who scans the tag can read the ID, but it opens the coffee only in a journal that
+     has it. Without the app, the tag opens a page on pourtrace.app. The ID comes after
+     the “#”, so browsers leave it out when they request that page.</p>
+
   <h2>Sharing</h2>
   <p>When you share a brew, recipe, water recipe or Year in Review card as an
      image or file, it goes to the destination you choose.</p>
@@ -160,8 +167,8 @@
   <h2>Keeping and deleting your data</h2>
   <p>Your data stays until you delete it. You can delete any brew or coffee in the
      app at any time, and the deletion syncs to your iCloud. When you delete a brew, PourTrace keeps a
-     private copy of it for ten days so that the deletion can be undone in a later
-     version. The copy is stored with your other data, including in your private
+     private copy of it for ten days, so you can restore it from Recently Deleted
+     (version 1.2.1 and later). The copy is stored with your other data, including in your private
      iCloud, and is left out of exports, sharing, search and widgets. Its contents
      are removed the next time PourTrace runs after the ten days.</p>
   <p>Some details about a deleted brew stay after that, on your device and in
