@@ -47,10 +47,13 @@ async function decode(payload) {
   return JSON.parse(text);
 }
 
+// "1,900" and "39.4", as the app writes amounts.
+const GRAMS = new Intl.NumberFormat("en-US",
+  { maximumFractionDigits: 1, roundingMode: "halfEven" });
+
 function fmtG(v) {
   if (v === undefined || v === null) return null;
-  const n = Math.round(v * 10) / 10;
-  return String(n).replace(/\.0$/, "") + " g";
+  return GRAMS.format(v) + " g";
 }
 
 function fmtTemp(c) {
@@ -62,9 +65,32 @@ function fmtTemp(c) {
 
 function fmtDur(s) {
   if (s === undefined || s === null) return null;
-  if (s < 60) return s + " s";
-  const m = Math.floor(s / 60), r = s % 60;
-  return m + ":" + String(r).padStart(2, "0");
+  return s < 60 ? s + " s" : fmtClock(s);
+}
+
+/* "0:45", and "14 h" from two hours on: 840:00 says little. */
+function fmtClock(s) {
+  if (s === undefined || s === null) return null;
+  if (s >= 7200) return fmtHours(s);
+  return Math.floor(s / 60) + ":" + String(s % 60).padStart(2, "0");
+}
+
+/* "45 min", "14 h", "12 h 30 min" */
+function fmtHours(s) {
+  const h = Math.floor(s / 3600), m = Math.floor(s % 3600 / 60);
+  if (!h) return m + " min";
+  return h + " h" + (m ? " " + m + " min" : "");
+}
+
+/* "2:00", "1:00–1:30". From an hour on, "14 h" or "8–12 h". */
+function fmtSteep(from, to) {
+  if (from < 3600) {
+    return fmtDur(from) + (to ? "–" + fmtDur(to) : "");
+  }
+  if (!(to > from)) return fmtHours(from);
+  return from % 3600 === 0 && to % 3600 === 0
+    ? from / 3600 + "–" + to / 3600 + " h"
+    : fmtHours(from) + "–" + fmtHours(to);
 }
 
 /* TimeTarget encodes as {"about":{"_0":180}} or
@@ -81,32 +107,66 @@ function timeTarget(t) {
   return null;
 }
 
+/* ---- Step names ---- */
+
+// What each step is called, in the app's words. `bloom` is the first
+// of several pours.
+const STEP_NAMES = {
+  bloom: "Bloom to", pour: "Pour to",
+  swirl: "Swirl", stir: "Stir", steep: "Steep",
+  closeValve: "Close switch", openValve: "Open switch",
+  press: "Press", pull: "Pull", remove: "Remove dripper",
+};
+// Brewers with names of their own. Methods are free text, so a brewer
+// counts when `is` finds it in the lowercased name.
+const BREWER_STEP_NAMES = [
+  { is: m => m.includes("pulsar"), names: {
+    closeValve: "Close valve", openValve: "Open valve",
+  } },
+  { is: m => m.includes("clever"), names: {
+    closeValve: "Lift off the mug", openValve: "Set on the mug",
+  } },
+  // A cold drip tower drips instead of steeping, so it isn't one.
+  { is: m => /cold[ -]?brew/.test(m) && !m.includes("drip"), names: {
+    bloom: "Pour to",
+    pull: "Pull the stopper", remove: "Remove the grounds",
+  } },
+];
+
+function stepNames(method) {
+  const m = typeof method === "string" ? method.toLowerCase() : "";
+  return Object.assign({}, STEP_NAMES,
+    ...BREWER_STEP_NAMES.filter(b => b.is(m)).map(b => b.names));
+}
+
 function stepTitle(s, plan) {
-  const kind = s.kind;
-  switch (kind) {
+  const names = stepNames(plan.method);
+  switch (s.kind) {
     case "pour": {
-      if (s.to === undefined || !plan || !plan.yieldG) return "Pour";
-      const g = fmtG(s.to * plan.yieldG);
-      const pours = (plan.steps || []).filter(x => x.kind === "pour");
-      const first = pours[0] === s;
-      return (pours.length >= 2 && first ? "Bloom to " : "Pour to ")
-        + g;
+      const g = s.to * plan.yieldG;
+      if (typeof s.to !== "number" || !plan.yieldG
+          || !Number.isFinite(g)) return "Pour";
+      const pours = plan.steps.filter(x => x.kind === "pour");
+      const isBloom = pours.length >= 2 && pours[0] === s;
+      return (isBloom ? names.bloom : names.pour) + " " + fmtG(g);
     }
-    case "swirl": return "Swirl";
-    case "stir": return "Stir";
-    case "steep": {
-      const d = s.dur, dm = s.durMax;
-      if (d && dm) return "Steep " + fmtDur(d) + "–" + fmtDur(dm);
-      if (d) return "Steep " + fmtDur(d);
-      return "Steep";
-    }
-    case "closeValve": return "Close switch";
-    case "openValve": return "Open switch";
-    case "press": return "Press";
-    case "pull": return "Pull";
-    case "remove": return "Remove dripper";
-    default: return s.note || kind;
+    case "steep":
+      return names.steep
+        + (Number.isFinite(s.dur) ? " " + fmtSteep(s.dur, s.durMax) : "");
+    default:
+      // A step this page doesn't know goes by its note.
+      return Object.hasOwn(names, s.kind) ? names[s.kind]
+        : s.note || "Step";
   }
+}
+
+/* The step's note, unless its title already says it. */
+function stepNote(s, title) {
+  const note = s.note;
+  if (!note || note === title) return null;
+  return s.kind === "openValve" && typeof note === "string"
+    && note.toLowerCase() === title.toLowerCase() + " to drain"
+    ? null : note;
 }
 
 /* ---- SVG ---- */
@@ -227,13 +287,16 @@ function renderRecipe(k) {
   row(card, "Name", r.name);
   if (r.method !== r.name) row(card, "Method", r.method);
   row(card, "Author", r.author);
-  if (r.doseG || r.yieldG) {
-    const parts = [fmtG(r.doseG) + " → " + fmtG(r.yieldG)];
-    if (r.doseG > 0 && r.yieldG > 0) {
-      parts.push("1:" + (r.yieldG / r.doseG).toFixed(1));
-    }
-    row(card, r.method === "Espresso" ? "Shot" : "Brew",
-        parts.join(" · "));
+  const espresso = r.method === "Espresso";
+  if (r.doseG > 0 && r.yieldG > 0) {
+    row(card, espresso ? "Shot" : "Brew",
+        fmtG(r.doseG) + " → " + fmtG(r.yieldG)
+          + " · 1:" + (r.yieldG / r.doseG).toFixed(1));
+  } else {
+    // A link can leave either one out.
+    row(card, "Coffee", r.doseG > 0 ? fmtG(r.doseG) : null);
+    row(card, espresso ? "Yield" : "Water",
+        r.yieldG > 0 ? fmtG(r.yieldG) : null);
   }
   row(card, "Ice in server", r.iceG > 0 ? fmtG(r.iceG) : null);
   row(card, "Temp", fmtTemp(r.tempC));
@@ -244,14 +307,16 @@ function renderRecipe(k) {
     const ol = el("ol", "steps");
     steps.forEach((s) => {
       const li = el("li");
-      li.appendChild(el("span", "when", fmtDur(s.at) || "–"));
-      const t = el("span", null, stepTitle(s, r));
-      li.appendChild(t);
-      const temp = s.tempC || r.tempC;
+      li.appendChild(el("span", "when", fmtClock(s.at) || "–"));
+      const title = stepTitle(s, r);
+      // One run of text, so a note never squeezes the step's name.
+      const what = li.appendChild(el("span"));
+      what.appendChild(el("span", null, title));
       const shown = s.kind === "pour" && s.tempC &&
         s.tempC !== r.tempC ? fmtTemp(s.tempC) : null;
-      if (shown) li.appendChild(el("span", "muted", " " + shown));
-      if (s.note) li.appendChild(el("span", "muted", " — " + s.note));
+      if (shown) what.appendChild(el("span", "muted", " " + shown));
+      const note = stepNote(s, title);
+      if (note) what.appendChild(el("span", "muted", " — " + note));
       ol.appendChild(li);
     });
     card.appendChild(ol);
